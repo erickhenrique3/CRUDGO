@@ -12,7 +12,7 @@ func helloHandler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	resp := Response{"message": "GAROTO DE PROGRAMAAAA GO NELAS"}
 	if err := json.NewEncoder(w).Encode(resp); err != nil {
-		http.Error(w, {"error":"encoding error"}, http.StatusInternalServerError)
+		http.Error(w, `{"error":"encoding error"}`, http.StatusInternalServerError)
 	}
 }
 
