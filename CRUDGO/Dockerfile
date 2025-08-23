@@ -1,19 +1,15 @@
-# Etapa de build
-FROM golang:1.22-alpine
-
+# build stage
+FROM golang:1.20-alpine AS builder
 WORKDIR /app
 
-COPY go.*  ./
-RUN go mod download
+# copia só o código (não precisa de go.mod se só usar stdlib)
+COPY main.go ./
 
-# Copia o restante do código
-COPY . .
+RUN CGO_ENABLED=0 GOOS=linux go build -o main main.go
 
-RUN go build -o main main.go
-
-
-# Expõe a porta (ajuste se for outra)
+# runtime stage
+FROM alpine:latest
+WORKDIR /app
+COPY --from=builder /app/main .
 EXPOSE 8080
-
-# Executa o binário
 CMD ["./main"]

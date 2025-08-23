@@ -1,19 +1,33 @@
 package main
 
 import (
-	"github.com/gin-gonic/gin"
+	"encoding/json"
+	"log"
+	"net/http"
 )
 
+type Response map[string]string
 
+func helloHandler(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	resp := Response{"message": "GAROTO DE PROGRAMAAAA GO NELAS"}
+	if err := json.NewEncoder(w).Encode(resp); err != nil {
+		http.Error(w, {"error":"encoding error"}, http.StatusInternalServerError)
+	}
+}
 
 func main() {
-	server := gin.Default()
+	http.HandleFunc("/", helloHandler)
 
-	server.GET("/", func(c *gin.Context) {
-		c.JSON(200, gin.H{
-			"message": "GAROTO DE PROGRAMAAAA GO NELAS",
-		})
+	// opcional: endpoint de health
+	http.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write([]byte("ok"))
 	})
 
-	server.Run(":8080")
+	addr := ":8080"
+	log.Println("Starting server on", addr)
+	if err := http.ListenAndServe(addr, nil); err != nil {
+		log.Fatal(err)
+	}
 }
