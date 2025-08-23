@@ -1,7 +1,7 @@
 package controller
 
 import (
-	"CRUDGO/model",
+	"CRUDGO/model"
 	"github.com/gin-gonic/gin"
 )
 

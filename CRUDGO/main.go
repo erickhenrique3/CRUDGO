@@ -10,7 +10,7 @@ type Response map[string]string
 
 func helloHandler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
-	resp := Response{"message": "GAROTO DE PROGRAMAAAA GO NELAS"}
+	resp := Response{"message": "choraaa? CHORA DE SSSSSSS GO NELAS"}
 	if err := json.NewEncoder(w).Encode(resp); err != nil {
 		http.Error(w, `{"error":"encoding error"}`, http.StatusInternalServerError)
 	}

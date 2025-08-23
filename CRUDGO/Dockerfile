@@ -1,15 +1,17 @@
-# build stage
-FROM golang:1.20-alpine AS builder
+# Dockerfile.dev
+FROM golang:1.24-alpine
+
 WORKDIR /app
 
-# copia só o código (não precisa de go.mod se só usar stdlib)
-COPY main.go ./
+# instala git (necessário para dependências externas)
+RUN apk add --no-cache git
 
-RUN CGO_ENABLED=0 GOOS=linux go build -o main main.go
+# instala Air (hot reload)
+RUN go install github.com/air-verse/air@latest
 
-# runtime stage
-FROM alpine:latest
-WORKDIR /app
-COPY --from=builder /app/main .
-EXPOSE 8080
-CMD ["./main"]
+# copia apenas go.mod para cache de dependências
+COPY go.mod ./
+RUN go mod tidy || true
+
+# não copie o código, vamos usar volume para dev
+CMD ["air", "-c", ".air.toml"]

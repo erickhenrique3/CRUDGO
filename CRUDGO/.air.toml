@@ -1,0 +1,27 @@
+# Diretório raiz do projeto
+root = "."
+
+# Diretório temporário usado pelo Air
+tmp_dir = "tmp"
+
+# Configurações de build
+[build]
+# comando que compila sua aplicação
+cmd = "go build -o main ."
+# arquivo binário que será executado
+bin = "main"
+# quais extensões observar
+include_ext = ["go"]
+# diretórios que o Air deve ignorar
+exclude_dir = ["tmp", "vendor"]
+
+# Logs com timestamp
+[log]
+time = true
+
+# Configurações do watcher
+[watcher]
+# polling força a verificação periódica no Windows/Docker Desktop
+poll = true
+# tempo em milissegundos entre verificações (opcional, padrão 100ms)
+interval = 100

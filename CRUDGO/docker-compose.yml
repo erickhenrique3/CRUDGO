@@ -1,9 +1,10 @@
-version: "3.9"
-
 services:
   go-api:
-    build: .
+    build:
+      context: .
     container_name: go-api
+    volumes:
+      - .:/app   # bind mount
     ports:
       - "8080:8080"
-    command: ["./main"]
+    restart: always   # reinicia container se morrer
